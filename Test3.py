@@ -1,18 +1,23 @@
-﻿def getMaxProfit(pnl, k):
-    ans = float('-inf')
+def getMaxProfit(pnl, k):
+    maximum = pnl[0]
 
     for i in range(len(pnl)):
-        s = 0
-        for j in range(i, min(i + k, len(pnl))):
-            s += pnl[j]
-            if s > ans:
-                ans = s
+        total = 0
 
-    return ans
+        for j in range(i, i + k):
+            if j < len(pnl):
+                total = total + pnl[j]
+
+                if total > maximum:
+                    maximum = total
+
+    return maximum
 
 
 n = int(input())
+
 pnl = list(map(int, input().split()))
+
 k = int(input())
 
 print(getMaxProfit(pnl, k))
